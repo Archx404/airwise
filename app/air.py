@@ -122,7 +122,7 @@ def _window(
     """Find the ``hours``-long window with the best (by ``pick``) mean PM2.5."""
     points = [
         (t, float(v))
-        for t, v in zip(times, values)
+        for t, v in zip(times, values, strict=False)
         if v is not None and t >= start_after
     ][:horizon]
     best: dict[str, Any] | None = None
@@ -228,7 +228,7 @@ class AirQualityService:
         best, worst = best_and_worst_windows(times, values, observed_at)
         forecast = [
             {"time": t, "pm25": round(float(v), 1)}
-            for t, v in zip(times, values)
+            for t, v in zip(times, values, strict=False)
             if v is not None and t[:13] >= observed_at[:13]
         ][:24]
 
